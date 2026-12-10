@@ -28,7 +28,7 @@ def test_read_uses_explicit_sample_rate_without_inference(
     )
 
     def process(
-        frame: pd.DataFrame, sample_rate: int, **kwargs: Any
+        frame: pd.DataFrame, *, sample_rate: int, **kwargs: Any
     ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
         observed.append(sample_rate)
         return frame, {}
@@ -56,7 +56,7 @@ def test_read_infers_sample_rate_when_omitted(
     monkeypatch.setattr("asleep.utils.pd.read_pickle", lambda path: data)
 
     def process(
-        frame: pd.DataFrame, sample_rate: int, **kwargs: Any
+        frame: pd.DataFrame, *, sample_rate: int, **kwargs: Any
     ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
         observed.append(sample_rate)
         return frame, {}
