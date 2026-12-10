@@ -90,7 +90,8 @@ def read(
             sample_rate = int(np.round(pd.Timedelta('1s') / freq))
 
         data, info = actipy.process(
-            data, sample_rate,
+            data,
+            sample_rate=sample_rate,
             lowpass_hz=LOWPASS_HZ,
             calibrate_gravity=True,
             detect_nonwear=False,
