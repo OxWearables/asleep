@@ -93,6 +93,10 @@ $ visu_sleep PATH_TO_OUTPUT_FOLDER
 
 
 # Processing CSV files
+Use `get_sleep sample.csv --sample_rate 85.7` to supply a fractional sampling rate in Hz.
+If you omit this option, the rate inferred from timestamps is rounded to the nearest integer.
+When changing the rate for an existing output directory, add `--force_run` to reprocess the input.
+
 If a CSV file is provided, it must have the following header: time, x, y, z.
 
 Example:

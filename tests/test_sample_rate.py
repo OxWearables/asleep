@@ -99,3 +99,24 @@ def test_get_parsed_data_forwards_sample_rate(
     )
 
     assert observed == [40]
+
+
+def test_cli_infers_sample_rate_by_default() -> None:
+    args = get_sleep._build_parser().parse_args(["input.csv"])
+    assert args.sample_rate is None
+
+
+@pytest.mark.parametrize("rate", [25, 85.7])
+def test_cli_preserves_sample_rate(rate: float) -> None:
+    args = get_sleep._build_parser().parse_args(
+        ["input.csv", "--sample_rate", str(rate)]
+    )
+    assert args.sample_rate == rate
+    assert isinstance(args.sample_rate, type(rate))
+
+
+@pytest.mark.parametrize("rate", ["0", "-1", "nan", "inf"])
+def test_cli_rejects_invalid_sample_rate(rate: str) -> None:
+    with pytest.raises(SystemExit) as exc:
+        get_sleep._build_parser().parse_args(["input.csv", "--sample_rate", rate])
+    assert exc.value.code == 2

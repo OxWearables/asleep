@@ -295,7 +295,15 @@ def download_models(force_download: bool = False) -> None:
     print("All models downloaded successfully.")
 
 
-def main() -> None:
+def _parse_sample_rate(value: str) -> float:
+    rate = float(value)
+    if not np.isfinite(rate) or rate <= 0:
+        raise argparse.ArgumentTypeError("sample rate must be a positive finite number")
+    # Keep whole-number rates as integers in info.json.
+    return int(rate) if rate.is_integer() else rate
+
+
+def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="A tool to estimate sleep stages from accelerometer data",
         add_help=True
@@ -370,9 +378,14 @@ def main() -> None:
         default="0")
     parser.add_argument(
         "--sample_rate",
-        type=int,
-        help="The sample rate of CSV or pickle input. If omitted, it is inferred.",
+        type=_parse_sample_rate,
+        help="Sample rate in Hz for CSV or pickle input (e.g. 85.7). Inferred if omitted.",
         default=None)
+    return parser
+
+
+def main() -> None:
+    parser = _build_parser()
     args = parser.parse_args()
 
     if args.download_models:
