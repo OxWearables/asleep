@@ -65,7 +65,7 @@ def infer_freq(x: Any) -> pd.Timedelta:
 def read(
     filepath: Union[str, PathLike[str]],
     resample_hz: Union[Literal["uniform"], int, float] = "uniform",
-    sample_rate: Optional[int] = None,
+    sample_rate: Optional[float] = None,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     p = pathlib.Path(filepath)
     ftype = p.suffixes[0].lower()
